@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HallHive - Function Hall Slot Booking</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f7fb;color:#222}
+header{background:#4b2aad;color:white;padding:22px;text-align:center}
+nav{margin-top:10px} nav a{color:white;text-decoration:none;margin:0 10px}
+.container{max-width:900px;margin:30px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px #ccc;margin-bottom:25px}
+h2{color:#4b2aad;margin-bottom:15px}
+input,select,button{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#4b2aad;color:white;border:0;cursor:pointer;font-weight:bold}
+button:hover{background:#351c83}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.slot{padding:14px;background:#eee;border-radius:8px;text-align:center;cursor:pointer}
+.slot.selected{background:#4b2aad;color:white}
+#result{margin-top:15px;padding:15px;border-radius:8px;background:#e9f7ef;display:none}
+footer{text-align:center;padding:20px;background:#222;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏛️ HallHive</h1>
+<p>Function Hall Slot Booking System</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="container" id="home">
+<div class="card">
+<h2>Book Your Function Hall</h2>
+<p>Select a date, hall and available time slot to make your booking.</p>
+</div>
+
+<div class="card" id="booking">
+<h2>Booking Form</h2>
+<form id="bookingForm">
+<input type="text" id="name" placeholder="Enter your name" required>
+<input type="tel" id="phone" placeholder="Enter phone number" required>
+<input type="date" id="date" required>
+<select id="hall" required>
+<option value="">Select Function Hall</option>
+<option>Royal Grand Hall</option>
+<option>Crystal Banquet Hall</option>
+<option>Green Garden Hall</option>
+</select>
+
+<h3>Select Time Slot</h3>
+<div class="slots">
+<div class="slot" data-time="9:00 AM - 12:00 PM">9 AM - 12 PM</div>
+<div class="slot" data-time="12:00 PM - 3:00 PM">12 PM - 3 PM</div>
+<div class="slot" data-time="3:00 PM - 6:00 PM">3 PM - 6 PM</div>
+<div class="slot" data-time="6:00 PM - 9:00 PM">6 PM - 9 PM</div>
+</div>
+<input type="hidden" id="time" required>
+<button type="submit">Confirm Booking</button>
+</form>
+<div id="result"></div>
+</div>
+
+<div class="card" id="contact">
+<h2>Contact</h2>
+<p>📞 Phone: 9876543210</p>
+<p>📧 Email: hallhive@example.com</p>
+<p>📍 Location: Nellore, Andhra Pradesh</p>
+</div>
+</div>
+
+<footer>© 2026 HallHive | Function Hall Slot Booking</footer>
+
+<script>
+const slots=document.querySelectorAll(".slot");
+const time=document.getElementById("time");
+slots.forEach(s=>{
+ s.onclick=()=>{
+  slots.forEach(x=>x.classList.remove("selected"));
+  s.classList.add("selected");
+  time.value=s.dataset.time;
+ };
+});
+document.getElementById("bookingForm").onsubmit=function(e){
+ e.preventDefault();
+ if(!time.value){alert("Please select a time slot");return;}
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML="<b>Booking Confirmed! 🎉</b><br>Name: "+name.value+
+ "<br>Hall: "+hall.value+"<br>Date: "+date.value+"<br>Time: "+time.value;
+};
+</script>
+</body>
+</html>
